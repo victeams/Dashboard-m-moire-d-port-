@@ -1,0 +1,8 @@
+{
+  "target_domain": "memoiredesdeportes.fr",
+  "backlinks": [
+    {"id":"saint-jean-du-cardonnay","site":"Saint-Jean-du-Cardonnay","source_url":"","target_url":"https://memoiredesdeportes.fr/","notes":"URL exacte de la page référente à renseigner."},
+    {"id":"lanhelin","site":"Lanhélin / Mesnil-Roc'h","source_url":"","target_url":"https://memoiredesdeportes.fr/","notes":"URL exacte de la page référente à renseigner."},
+    {"id":"pont-a-mousson","site":"Pont-à-Mousson","source_url":"","target_url":"https://memoiredesdeportes.fr/","notes":"Mention à vérifier et URL exacte à renseigner."}
+  ]
+}
