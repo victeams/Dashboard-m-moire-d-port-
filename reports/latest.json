@@ -1,0 +1,38 @@
+{
+  "target_domain": "memoiredesdeportes.fr",
+  "generated_at": "2026-12-22T14:59:13.974844+00:00",
+  "total": 3,
+  "counts": {
+    "url_missing": 3
+  },
+  "results": [
+    {
+      "id": "saint-jean-du-cardonnay",
+      "site": "Saint-Jean-du-Cardonnay",
+      "source_url": "",
+      "target_url": "https://memoiredesdeportes.fr/",
+      "checked_at": "2026-12-22T14:59:13.974757+00:00",
+      "status": "url_missing",
+      "details": "Renseigner l'URL de la page référente dans data/backlinks.json."
+    },
+    {
+      "id": "lanhelin",
+      "site": "Lanhélin / Mesnil-Roc'h",
+      "source_url": "",
+      "target_url": "https://memoiredesdeportes.fr/",
+      "checked_at": "2026-12-22T14:59:13.974773+00:00",
+      "status": "url_missing",
+      "details": "Renseigner l'URL de la page référente dans data/backlinks.json."
+    },
+    {
+      "id": "pont-a-mousson",
+      "site": "Pont-à-Mousson",
+      "source_url": "",
+      "target_url": "https://memoiredesdeportes.fr/",
+      "checked_at": "2026-12-22T14:59:13.974776+00:00",
+      "status": "url_missing",
+      "details": "Renseigner l'URL de la page référente dans data/backlinks.json."
+    }
+  ],
+  "notice": "Vérifie uniquement les URL renseignées ; ne découvre pas tous les backlinks du Web."
+}
