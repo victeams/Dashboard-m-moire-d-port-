@@ -1,0 +1,79 @@
+{
+  "target": "https://memoiredesdeportes.fr/",
+  "generated_on": "2026-12-25",
+  "policy": "Pistes éditoriales à examiner manuellement. Aucune inscription ni publication automatique.",
+  "prospects": [
+    {
+      "name": "Mémorial de la Shoah — sélection de sites web",
+      "url": "https://www.memorialdelashoah.org/archives-et-documentation/ressources-en-ligne/selection-de-sites-web.html",
+      "type": "institution_memoire",
+      "fit": "très élevé",
+      "opportunity": "Suggérer l'ajout du site dans une sélection de ressources en ligne, si le Mémorial accepte de nouvelles propositions.",
+      "evidence": "La page publie une sélection de sites web et ressources en ligne.",
+      "status": "à étudier"
+    },
+    {
+      "name": "Histoire-Généalogie",
+      "url": "https://www.histoire-genealogie.com/",
+      "type": "histoire_genealogie",
+      "fit": "élevé",
+      "opportunity": "Proposer un article documentaire ou une ressource utile aux recherches familiales, avec lien de référence si accepté.",
+      "evidence": "La ligne éditoriale permet de proposer des articles, sujets, compléments et liens.",
+      "status": "à étudier"
+    },
+    {
+      "name": "Mémoires des Résistances et des Déportations",
+      "url": "https://www.memoires-resistances-deportations.org/",
+      "type": "memoire_deportation",
+      "fit": "très élevé",
+      "opportunity": "Prendre contact pour présenter la base et étudier une coopération documentaire ou un échange de ressources.",
+      "evidence": "Le site est consacré aux résistances et déportations et accepte des contributions documentaires.",
+      "status": "à étudier"
+    },
+    {
+      "name": "Histoire de l'Aisne",
+      "url": "https://histoire-aisne.fr/contribuer/",
+      "type": "histoire_locale",
+      "fit": "élevé",
+      "opportunity": "Proposer une contribution historique pertinente pour une fiche ou une ressource locale, sans demander un lien artificiel.",
+      "evidence": "Le site accepte des corrections, compléments et nouveaux sujets après vérification.",
+      "status": "à étudier"
+    },
+    {
+      "name": "Résistance Haute-Savoie",
+      "url": "https://resistance-haute-savoie.fr/pages/contribution",
+      "type": "memoire_resistance",
+      "fit": "élevé",
+      "opportunity": "Proposer des informations documentées ou des références croisées sur des personnes et lieux concernés.",
+      "evidence": "Le site accepte des contributions fondées sur des sources ouvertes et citées.",
+      "status": "à étudier"
+    },
+    {
+      "name": "FranceArchives",
+      "url": "https://francearchives.fr/",
+      "type": "archives_publiques",
+      "fit": "élevé",
+      "opportunity": "Identifier la rubrique ou le répertoire adapté pour signaler une ressource documentaire indépendante.",
+      "evidence": "À vérifier : aucune procédure de référencement du site n'est confirmée dans cette fiche.",
+      "status": "à vérifier"
+    },
+    {
+      "name": "Culture chez nous",
+      "url": "https://www.culturecheznous.gouv.fr/propose-contenu",
+      "type": "ressource_culturelle",
+      "fit": "moyen",
+      "opportunity": "Vérifier les critères de proposition de contenus culturels et mémoriels.",
+      "evidence": "Portail de proposition de contenus cité dans un exemple de stratégie de visibilité d'un équipement culturel.",
+      "status": "à vérifier"
+    },
+    {
+      "name": "Histoire des arts — partenaires",
+      "url": "https://histoiredesarts.culture.gouv.fr/Nos-partenaires",
+      "type": "ressource_pedagogique",
+      "fit": "moyen",
+      "opportunity": "Vérifier si une base documentaire mémorielle peut entrer dans les ressources partenaires.",
+      "evidence": "Répertoire de partenaires mentionné dans un exemple de stratégie de visibilité culturelle.",
+      "status": "à vérifier"
+    }
+  ]
+}
