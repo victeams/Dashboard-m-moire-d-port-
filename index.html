@@ -15,7 +15,7 @@
 <header class="top"><div class="brand"><div class="mark">✦</div><div><h1>Mémoire des Déportés</h1><p>SEO Manager · Tableau de bord personnel</p></div></div><div class="topnote">ESPACE DE GESTION LOCAL<br>Vos données restent sur cet appareil</div></header>
 <main class="wrap">
 <nav class="tabs" aria-label="Navigation">
-<button class="tab active" data-tab="dashboard">Vue générale</button><button class="tab" data-tab="backlinks">Backlinks</button><button class="tab" data-tab="prospection">Prospection mairies</button><button class="tab" data-tab="history">Historique Ahrefs</button><button class="tab" data-tab="backup">Sauvegardes</button>
+<button class="tab active" data-tab="dashboard">Vue générale</button><button class="tab" data-tab="backlinks">Backlinks</button><button class="tab" data-tab="prospection">Prospection mairies</button><button class="tab" data-tab="opportunites">Pistes éditoriales</button><button class="tab" data-tab="history">Historique Ahrefs</button><button class="tab" data-tab="backup">Sauvegardes</button>
 </nav>
 <section id="dashboard" class="panel active">
 <div class="intro"><div><h2>Vue générale</h2><p>Suivi de la visibilité et de la progression du référencement.</p></div><div class="actions"><button class="btn" onclick="openSnapshot()">＋ Nouveau relevé</button><button class="btn primary" onclick="showTab('backlinks')">Gérer les backlinks</button></div></div>
@@ -39,6 +39,16 @@
 <div class="toolbar"><input class="search" id="prosSearch" placeholder="Rechercher une mairie…" oninput="renderProspects()"><select id="prosFilter" style="max-width:190px" onchange="renderProspects()"><option value="">Tous les statuts</option><option>À contacter</option><option>Courriel envoyé</option><option>Réponse reçue</option><option>Lien publié</option><option>Relance à faire</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Mairie</th><th>Courriel / contact</th><th>Date de contact</th><th>Statut</th><th>Relance</th><th>Actions</th></tr></thead><tbody id="prosRows"></tbody></table></div><div class="statusline" id="prosCount"></div>
 </section>
+
+<section id="opportunites" class="panel">
+<div class="intro"><div><h2>Pistes éditoriales et ressources</h2><p>Repérez des organismes dont les sujets rejoignent le travail de mémoire et de documentation du site.</p></div><div class="actions"><button class="btn" onclick="loadOpportunities(true)">↻ Actualiser la liste</button></div></div>
+<div class="stats"><div class="stat"><div class="k">PISTES RECENSÉES</div><div class="v" id="oppTotal">—</div><div class="sub">Dans le fichier du dépôt</div></div><div class="stat"><div class="k">À ÉTUDIER</div><div class="v" id="oppStudy">—</div><div class="sub">Pistes à examiner</div></div><div class="stat"><div class="k">DÉMARCHES SUIVIES</div><div class="v" id="oppDone">0</div><div class="sub">Statut modifié localement</div></div><div class="stat"><div class="k">OBJECTIF INDICATIF</div><div class="v">100</div><div class="sub">Pistes qualifiées, pas 100 liens garantis</div></div></div>
+<div class="notice">Cette liste privilégie les institutions mémorielles, les ressources historiques, les archives et les sites de généalogie. Une piste n'est pas un backlink acquis : chaque procédure et chaque critère doivent être vérifiés avant toute prise de contact. Aucun compte, commentaire, formulaire ou courriel n'est envoyé automatiquement.</div>
+<div class="toolbar"><input class="search" id="oppSearch" placeholder="Rechercher un organisme ou un sujet…" oninput="renderOpportunities()"><select id="oppFilter" style="max-width:190px" onchange="renderOpportunities()"><option value="">Tous les statuts</option><option value="à étudier">À étudier</option><option value="à contacter">À contacter</option><option value="contact envoyé">Contact envoyé</option><option value="réponse reçue">Réponse reçue</option><option value="lien publié">Lien publié</option><option value="à vérifier">À vérifier</option></select></div>
+<div id="oppList"><div class="empty">Chargement des pistes éditoriales…</div></div>
+<div class="statusline" id="oppStatus"></div>
+</section>
+
 <section id="history" class="panel">
 <div class="intro"><div><h2>Historique Ahrefs</h2><p>Conservez chaque relevé et comparez les évolutions dans le temps.</p></div><div class="actions"><label class="btn filelabel">Importer CSV Ahrefs<input type="file" accept=".csv,text/csv" onchange="importAhrefs(event)"></label><button class="btn primary" onclick="openSnapshot()">＋ Saisir un relevé</button></div></div>
 <div class="notice">Importez un export CSV Ahrefs contenant, si possible, les colonnes Domain Rating (DR), backlinks et domaines référents. Le format des exports varie : vérifiez les valeurs proposées avant validation.</div>
@@ -94,6 +104,27 @@ function exportCSV(){let rows=[['Site','URL référente','Page cible','DR','Date
 function exportProspects(){let rows=[['Mairie','Contact','Courriel','Date contact','Statut','Relance','Notes'],...data.prospects.map(p=>[p.city,p.person,p.email,p.date,p.status,p.followup,p.notes])];download('prospection-mairies.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8')}
 async function importJSON(e){let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text()),d=x.data||x;if(!Array.isArray(d.backlinks)||!Array.isArray(d.prospects)||!Array.isArray(d.history))throw Error('format');if(!confirm('Remplacer les données actuelles par cette sauvegarde ?'))return;data=d;save();importStatus.textContent='Sauvegarde importée avec succès.'}catch(err){alert('Fichier JSON invalide ou incompatible.')}e.target.value=''}
 function resetData(){if(!confirm('Cette action effacera toutes les données enregistrées dans ce navigateur. Continuer ?'))return;if(!confirm('Dernière confirmation : avez-vous téléchargé une sauvegarde ?'))return;data={backlinks:[],prospects:[],history:[]};save()}
+
+let opportunities=[];
+let oppStates=JSON.parse(localStorage.getItem('md_opp_states_v1')||'{}');
+async function loadOpportunities(showMessage=false){
+ try{const r=await fetch('./data/opportunites.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();opportunities=j.prospects||[];renderOpportunities();if(showMessage)oppStatus.textContent='Liste actualisée depuis le dépôt.'}
+ catch(e){oppList.innerHTML='<div class="empty">Impossible de charger data/opportunites.json. Vérifiez que le tableau de bord est publié avec le dossier data/.</div>';oppStatus.textContent='Erreur de chargement : '+e.message}
+}
+function oppStatusValue(o){return oppStates[o.url]||o.status||'à étudier'}
+function renderOpportunities(){
+ if(!document.getElementById('oppList'))return;
+ const q=(oppSearch?.value||'').toLowerCase(),f=oppFilter?.value||'';
+ const a=opportunities.filter(o=>(!q||[o.name,o.type,o.opportunity,o.evidence].join(' ').toLowerCase().includes(q))&&(!f||oppStatusValue(o)===f));
+ const done=opportunities.filter(o=>['contact envoyé','réponse reçue','lien publié'].includes(oppStatusValue(o))).length;
+ oppTotal.textContent=opportunities.length;oppStudy.textContent=opportunities.filter(o=>['à étudier','à vérifier'].includes(oppStatusValue(o))).length;oppDone.textContent=done;
+ oppList.innerHTML=a.length?a.map((o,i)=>{const st=oppStatusValue(o);return '<article class="card"><div class="toolbar"><div><strong>'+esc(o.name)+'</strong><br><span class="pill '+(o.fit==='très élevé'?'ok':o.fit==='élevé'?'warn':'')+'">Pertinence : '+esc(o.fit)+'</span> <span class="pill">'+esc(st)+'</span></div><a href="'+esc(o.url)+'" target="_blank" rel="noopener">Consulter le site ↗</a></div><p style="font-size:13px;margin:9px 0">'+esc(o.opportunity)+'</p><p class="muted" style="font-size:12px;margin:5px 0">Éléments à vérifier : '+esc(o.evidence)+'</p><div class="toolbar" style="margin-top:12px"><select aria-label="Statut de la piste" style="max-width:210px" onchange="setOppStatus('+JSON.stringify(o.url).replace(/"/g,'&quot;')+',this.value)">'+['à étudier','à vérifier','à contacter','contact envoyé','réponse reçue','lien publié'].map(x=>'<option '+(st===x?'selected':'')+'>'+x+'</option>').join('')+'</select><button class="btn small" onclick="copyOppDraft('+JSON.stringify(o.name).replace(/"/g,'&quot;')+','+JSON.stringify(o.url).replace(/"/g,'&quot;')+')">Préparer un message</button></div></article>'}).join(''):'<div class="empty">Aucune piste ne correspond à la recherche.</div>';
+ oppStatus.textContent=a.length+' piste(s) affichée(s) sur '+opportunities.length+'. Les statuts sont conservés dans ce navigateur.';
+}
+function setOppStatus(url,status){oppStates[url]=status;localStorage.setItem('md_opp_states_v1',JSON.stringify(oppStates));renderOpportunities()}
+function copyOppDraft(name,url){const t='Madame, Monsieur,\\n\\nJe me permets de vous présenter Mémoire des Déportés (https://memoiredesdeportes.fr/), un site indépendant administré bénévolement qui rassemble des fiches biographiques documentées sur les personnes déportées pendant la Seconde Guerre mondiale.\\n\\nAu regard de vos travaux et ressources ('+name+'), je souhaitais savoir si cette base documentaire pourrait, après examen de son contenu et de ses sources, présenter un intérêt pour vos lecteurs ou vos recherches. Je vous laisse naturellement apprécier si une mention ou une orientation vers cette ressource aurait sa place sur votre site.\\n\\nJe vous remercie de votre attention.\\nCordialement';navigator.clipboard?.writeText(t).then(()=>alert('Proposition de message copiée. À personnaliser et vérifier avant envoi.')).catch(()=>prompt('Copiez ce texte :',t))||prompt('Copiez ce texte :',t)}
+
+loadOpportunities();
 renderAll();
 </script>
 </body></html>
